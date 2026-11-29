@@ -2,6 +2,7 @@ use super::*;
 
 mod open_component_event_contracts;
 mod pattern_listener_contracts;
+mod source_scope_14059;
 
 const COMPONENT_COUNT: usize = 160;
 const MIN_SAVED_INSTANTIATIONS_PER_COMPONENT: u64 = 200;
@@ -75,7 +76,7 @@ fn standard_tsgo_reports_each_component_prop_problem_once_with_shared_helpers_re
 }
 
 /// Program files TypeScript loaded from the project's installed `vize` SDK.
-fn loaded_sdk_files<'a>(project: &Path, output: &'a Output) -> Vec<&'a str> {
+pub(super) fn loaded_sdk_files<'a>(project: &Path, output: &'a Output) -> Vec<&'a str> {
     let sdk = std::fs::canonicalize(project.join("node_modules/vize")).unwrap();
     let mut files = std::str::from_utf8(&output.stdout)
         .unwrap()
